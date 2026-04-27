@@ -1,0 +1,40 @@
+{
+  "name": "@phoenixaihub/ai-code-quality-gate",
+  "version": "1.0.0",
+  "description": "CI/pre-commit tool that detects and scores AI-generated code quality patterns",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ai-quality-gate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "code-quality",
+    "linter",
+    "ci",
+    "github-actions",
+    "pre-commit",
+    "code-review"
+  ],
+  "license": "MIT",
+  "author": "Phoenix Assistant",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phoenix-assistant/ai-code-quality-gate"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.1.0"
+  }
+}

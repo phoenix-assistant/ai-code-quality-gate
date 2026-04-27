@@ -1,0 +1,23 @@
+name: 'AI Code Quality Gate'
+description: 'Detect and score AI-generated code quality patterns in your codebase'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory to scan'
+    required: false
+    default: '.'
+  threshold:
+    description: 'Minimum quality score (0-100)'
+    required: false
+    default: '60'
+  format:
+    description: 'Output format (terminal, json, github)'
+    required: false
+    default: 'github'
+runs:
+  using: 'composite'
+  steps:
+    - run: npx @phoenixaihub/ai-code-quality-gate check ${{ inputs.path }} --format=${{ inputs.format }} --threshold=${{ inputs.threshold }}
+      shell: bash
